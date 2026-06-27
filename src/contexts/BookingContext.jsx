@@ -73,10 +73,26 @@ export function BookingProvider({ children }) {
       return () => window.removeEventListener('storage', handleStorage);
     }
 
-    // Modo Supabase: real-time channel
+    // ── Modo Supabase: real-time + polling como respaldo ──────────────────────
+    let rtWorking = false; // se activa cuando real-time confirma conexión
+
+    const applyNewBookings = (incoming) => {
+      setBookings(prev => {
+        const prevIds = new Set(prev.map(b => b.id));
+        const newOnes = incoming.filter(b => !prevIds.has(b.id) && b.status === 'confirmed');
+        newOnes.forEach(b =>
+          window.dispatchEvent(new CustomEvent('padel:new-booking', { detail: b }))
+        );
+        if (!newOnes.length) return prev;
+        return [...prev, ...newOnes];
+      });
+    };
+
+    // 1. Suscripción Realtime (requiere habilitar en Supabase Dashboard → Replication)
     const channel = supabase
       .channel('padel-bookings-rt')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'bookings' }, (payload) => {
+        rtWorking = true;
         const booking = fromDB(payload.new);
         setBookings(prev => {
           if (prev.find(b => b.id === booking.id)) return prev;
@@ -85,15 +101,45 @@ export function BookingProvider({ children }) {
         });
       })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'bookings' }, (payload) => {
+        rtWorking = true;
         const booking = fromDB(payload.new);
         setBookings(prev => prev.map(b => b.id === booking.id ? booking : b));
       })
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'bookings' }, (payload) => {
         setBookings(prev => prev.filter(b => b.id !== payload.old.id));
       })
-      .subscribe();
+      .subscribe((status, err) => {
+        if (status === 'SUBSCRIBED') {
+          console.log('[RT] Tiempo real conectado ✓');
+          rtWorking = true;
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          console.warn('[RT] Error de conexión:', status, err?.message);
+        }
+      });
 
-    return () => { supabase.removeChannel(channel); };
+    // 2. Polling cada 20 segundos como respaldo confiable
+    // Garantiza actualizaciones aunque Realtime falle o no esté habilitado.
+    const poll = setInterval(async () => {
+      try {
+        const fresh = await svc.getAllBookings();
+        applyNewBookings(fresh);
+        // Sincroniza el estado completo con lo que hay en DB
+        setBookings(prev => {
+          const prevIds = new Set(prev.map(b => b.id));
+          const allIds  = new Set(fresh.map(b => b.id));
+          // Agrega nuevas + actualiza existentes + respeta cancelaciones
+          return fresh.map(b => {
+            const existing = prev.find(p => p.id === b.id);
+            return existing ? { ...existing, ...b } : b;
+          });
+        });
+      } catch { /* falló el poll, ignorar */ }
+    }, 20_000);
+
+    return () => {
+      supabase.removeChannel(channel);
+      clearInterval(poll);
+    };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Helpers de fecha ──────────────────────────────────────────────────────
