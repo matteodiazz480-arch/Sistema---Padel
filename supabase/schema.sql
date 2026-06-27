@@ -78,10 +78,15 @@ create table if not exists public.manual_ingresos (
 );
 
 -- ─── 6. Gastos ────────────────────────────────────────────────────────────────
-create type if not exists gasto_category as enum (
-  'mantenimiento', 'limpieza', 'insumos',
-  'reparaciones', 'servicios', 'personal', 'otro'
-);
+-- CREATE TYPE no soporta IF NOT EXISTS en Supabase; usamos un bloque DO
+do $$ begin
+  create type gasto_category as enum (
+    'mantenimiento', 'limpieza', 'insumos',
+    'reparaciones', 'servicios', 'personal', 'otro'
+  );
+exception
+  when duplicate_object then null;  -- ya existe, ignorar
+end $$;
 
 create table if not exists public.gastos (
   id         text primary key,                           -- GST-{timestamp}-{rand}
