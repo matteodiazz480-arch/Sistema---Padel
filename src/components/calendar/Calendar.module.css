@@ -1,0 +1,299 @@
+.wrapper {
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+  gap: var(--space-3);
+}
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.monthTitle {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.6px;
+  min-width: 190px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.navBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+.navBtn:hover {
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
+  transform: scale(1.06);
+  background: var(--color-surface);
+}
+
+.navBtn:active { transform: scale(0.94); }
+
+.todayBtn {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary-light);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  border: 1px solid rgba(0, 113, 227, 0.15);
+}
+
+.todayBtn:hover { background: rgba(0, 113, 227, 0.16); }
+
+/* ── Grid ── */
+.grid {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: linear-gradient(135deg, #f8f8fa 0%, #f2f2f5 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.weekday {
+  text-align: center;
+  padding: var(--space-3) var(--space-2);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* ── Day cell ── */
+.day {
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.day:nth-child(7n) { border-right: none; }
+
+/* Color accent bar on top */
+.day::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+/* Day number */
+.dayNumber {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  line-height: 1;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* Day label (small text below number) */
+.dayMeta {
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 3px;
+  z-index: 1;
+  transition: all var(--transition-fast);
+}
+
+/* ─── States ─────────────────── */
+
+/* Available days */
+.available {
+  background: rgba(48, 209, 88, 0.03);
+}
+
+.available::before {
+  background: var(--color-success);
+  opacity: 1;
+}
+
+.available .dayNumber { color: var(--color-text-primary); }
+.available .dayMeta   { color: var(--color-success); }
+
+.available:hover {
+  background: rgba(48, 209, 88, 0.08);
+  transform: scale(1.01);
+  z-index: 2;
+  box-shadow: inset 0 0 0 1.5px rgba(48, 209, 88, 0.3), var(--shadow-sm);
+}
+
+/* Full days */
+.full {
+  background: rgba(255, 59, 48, 0.03);
+}
+
+.full::before {
+  background: var(--color-danger);
+  opacity: 0.7;
+}
+
+.full .dayNumber { color: var(--color-text-tertiary); }
+.full .dayMeta   { color: var(--color-danger); opacity: 0.7; }
+
+/* Past days */
+.past {
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.past .dayNumber { color: var(--color-text-tertiary); font-weight: 500; }
+.past::before { display: none; }
+
+/* Disabled days */
+.disabled {
+  cursor: not-allowed;
+  background: var(--color-surface-2);
+}
+
+.disabled .dayNumber { color: var(--color-text-tertiary); }
+.disabled::before { display: none; }
+
+/* Empty (out of month) */
+.empty {
+  cursor: default;
+  background: #fafafa;
+  pointer-events: none;
+}
+
+/* Today */
+.today .dayNumber,
+.selected .dayNumber {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-primary);
+  font-weight: 800;
+}
+
+/* Selected */
+.selected {
+  background: var(--color-primary-glass) !important;
+}
+
+.selected::before {
+  background: var(--color-primary);
+  opacity: 1 !important;
+}
+
+.selected .dayMeta { color: var(--color-primary); }
+
+/* ─── Slots pill ──────────── */
+.slotsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  margin-top: var(--space-1);
+  z-index: 1;
+}
+
+.slotsPillAvailable {
+  background: rgba(48, 209, 88, 0.12);
+  color: #1a8a39;
+}
+
+.slotsPillFull {
+  background: rgba(255, 59, 48, 0.10);
+  color: #c0281f;
+}
+
+/* ─── Legend ──────────────── */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  padding: 0 var(--space-2);
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.legendBar {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ─── Responsive ──────────── */
+@media (max-width: 640px) {
+  .monthTitle { font-size: var(--font-size-lg); min-width: 140px; }
+  .todayBtn { display: none; }
+  .day { height: 58px; padding: var(--space-2) var(--space-1) var(--space-1) var(--space-2); }
+  .dayNumber { width: 26px; height: 26px; font-size: var(--font-size-xs); }
+  .slotsPill { font-size: 9px; padding: 2px 5px; }
+  .weekday { font-size: 10px; padding: var(--space-2) 2px; }
+}
+
+@media (max-width: 420px) {
+  .monthTitle { font-size: var(--font-size-base); min-width: 120px; }
+  .navBtn { width: 30px; height: 30px; }
+  .day { height: 48px; padding: var(--space-1); }
+  .dayNumber { width: 22px; height: 22px; font-size: 10px; }
+  .slotsPill { display: none; }
+  .weekday { font-size: 9px; padding: var(--space-1) 1px; letter-spacing: 0; }
+}

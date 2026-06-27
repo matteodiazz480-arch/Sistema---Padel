@@ -1,0 +1,126 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6) 0;
+  animation: fadeInUp 400ms both;
+}
+
+.iconWrap {
+  width: 80px;
+  height: 80px;
+  background: var(--color-success-bg);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-5);
+  animation: bounceIn 600ms cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.icon {
+  font-size: 40px;
+  color: var(--color-success);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.6px;
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+  max-width: 340px;
+}
+
+/* Receipt */
+.receipt {
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--space-6);
+  animation: fadeInUp 400ms 150ms both;
+}
+
+.receiptHeader {
+  background: var(--color-primary);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.receiptTitle {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: white;
+}
+
+.receiptId {
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+  font-family: monospace;
+  letter-spacing: 0.5px;
+}
+
+.receiptBody {
+  padding: var(--space-5) var(--space-6);
+}
+
+.receiptRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.receiptRow:last-child { border-bottom: none; }
+
+.receiptLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.receiptValue {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.receiptValue.highlight {
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+}
+
+.receiptValue.success { color: var(--color-success); }
+
+.receiptFooter {
+  background: var(--color-surface-2);
+  padding: var(--space-4) var(--space-6);
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 480px;
+  animation: fadeInUp 400ms 250ms both;
+}

@@ -1,0 +1,264 @@
+/* ── Summary cards ── */
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+.summaryCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.summaryLabel { font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: 500; margin-bottom: var(--space-1); }
+.summaryValue { font-size: var(--font-size-xl); font-weight: 800; color: var(--color-text-primary); letter-spacing: -0.5px; }
+.summaryValueRed { color: var(--color-danger); }
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  animation: fadeInDown var(--transition-base) 60ms both;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.recordCount {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Category chips ── */
+.catChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-warning-bg);
+  color: #b86d00;
+}
+
+/* ── Table ── */
+.tableWrap {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  animation: fadeInUp 300ms 100ms both;
+}
+
+.tableScroll { overflow-x: auto; }
+
+.table { width: 100%; border-collapse: collapse; min-width: 560px; }
+
+.table th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tbody tr { transition: background var(--transition-fast); }
+.table tbody tr:hover td { background: var(--color-surface-2); }
+
+.amountCell {
+  font-weight: 800;
+  font-size: var(--font-size-base);
+  color: var(--color-danger);
+  white-space: nowrap;
+}
+
+.actionBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.actionBtn:hover { background: var(--color-surface-3); color: var(--color-text-primary); }
+.actionBtnDanger:hover { background: var(--color-danger-bg); color: var(--color-danger); border-color: var(--color-danger); }
+
+/* ── Mobile cards ── */
+.cardList { display: none; flex-direction: column; gap: var(--space-3); }
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  animation: fadeInUp var(--transition-base) both;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cardAmount { font-size: var(--font-size-xl); font-weight: 800; color: var(--color-danger); }
+
+.cardBody { padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.cardRow { display: flex; justify-content: space-between; font-size: var(--font-size-sm); }
+.cardLabel { color: var(--color-text-secondary); font-weight: 500; }
+.cardValue { font-weight: 600; }
+
+.cardFooter {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Modal ── */
+.formField { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.formLabel { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); }
+
+.formInput {
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.formInput:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+
+.formTextarea {
+  height: auto;
+  min-height: 80px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.formTextarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-3); padding: var(--space-12);
+  color: var(--color-text-secondary); text-align: center;
+}
+.emptyIcon { font-size: 44px; opacity: 0.2; }
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+  .summaryRow { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+}
+
+/* ── Mobile (≤ 768px) ── */
+@media (max-width: 768px) {
+  .tableWrap { display: none; }
+  .cardList  { display: flex; }
+
+  /* Cards: scroll horizontal compacto */
+  .summaryRow {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--space-3);
+    padding-bottom: var(--space-2);
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .summaryCard {
+    flex: 0 0 auto;
+    min-width: 150px;
+    scroll-snap-align: start;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .summaryValue { font-size: var(--font-size-lg); }
+
+  /* Toolbar: 2 filas */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  /* Fila 1: los dos dropdowns lado a lado */
+  .toolbarLeft {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    flex-wrap: nowrap;
+  }
+
+  /* Oculta el contador en mobile (se ve en las cards) */
+  .recordCount { display: none; }
+
+  /* Fila 2: botón full width */
+  .toolbarRight { width: 100%; }
+  .toolbarRight > * { width: 100%; }
+
+  .formRow { grid-template-columns: 1fr; }
+}

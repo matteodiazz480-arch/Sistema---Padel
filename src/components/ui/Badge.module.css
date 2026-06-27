@@ -1,0 +1,19 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.1px;
+}
+
+.available  { background: var(--color-success-bg);  color: #1a8a39; }
+.occupied   { background: var(--color-danger-bg);   color: #c0281f; }
+.temp       { background: var(--color-warning-bg);  color: #b86d00; }
+.confirmed  { background: var(--color-success-bg);  color: #1a8a39; }
+.cancelled  { background: var(--color-danger-bg);   color: #c0281f; }
+.pending    { background: var(--color-warning-bg);  color: #b86d00; }
+.default    { background: var(--color-surface-3);   color: var(--color-text-secondary); }
+.primary    { background: var(--color-primary-light); color: var(--color-primary); }

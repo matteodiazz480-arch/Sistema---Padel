@@ -1,0 +1,80 @@
+.hero {
+  text-align: center;
+  margin-bottom: var(--space-10);
+  animation: fadeInUp 400ms both;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+.heroTitle {
+  font-size: var(--font-size-4xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+  margin-bottom: var(--space-4);
+}
+
+.heroSubtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.section {
+  margin-bottom: var(--space-8);
+}
+
+/* Booking modal panel */
+.bookingPanel {
+  animation: fadeInUp 350ms both;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panelTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.panelSubtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.panelBody {
+  padding: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .heroTitle { font-size: var(--font-size-2xl); letter-spacing: -0.6px; }
+  .heroSubtitle { font-size: var(--font-size-base); }
+  .section { margin-bottom: var(--space-6); }
+}
+
+@media (max-width: 420px) {
+  .heroTitle { font-size: var(--font-size-xl); letter-spacing: -0.4px; }
+  .heroSubtitle { font-size: var(--font-size-sm); }
+  .hero { margin-bottom: var(--space-6); }
+}
