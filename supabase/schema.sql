@@ -210,8 +210,9 @@ create policy "gastos_all" on public.gastos
 create policy "manual_ingresos_all" on public.manual_ingresos
   for all using (true);
 
+-- FOR ALL con USING sola no cubre INSERT; agregar WITH CHECK explícito
 create policy "locked_slots_all" on public.locked_slots
-  for all using (true);
+  for all using (true) with check (true);
 
 create policy "custom_slots_all" on public.custom_slots
   for all using (true);

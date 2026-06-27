@@ -41,9 +41,11 @@ export default function BookingForm({ date, time, onConfirmed, onCancel }) {
     if (err) { setError(err); play('error'); return; }
 
     setLoading(true);
-    await lockSlot(date, time);
 
     try {
+      // lockSlot va DENTRO del try para que si falla sea capturado
+      await lockSlot(date, time);
+
       const raw = {
         date: format(date, 'yyyy-MM-dd'),
         time,
@@ -55,15 +57,20 @@ export default function BookingForm({ date, time, onConfirmed, onCancel }) {
         balance,
         status: 'confirmed',
       };
-      // createBooking es async — SIEMPRE debe awaitearse
+
       const booking = await createBooking(sanitizeBooking(raw));
       play('confirm');
       onConfirmed(booking);
     } catch (err) {
-      console.error('Error al crear reserva:', err);
-      await unlockSlot(date, time);
+      console.error('[BookingForm] Error al confirmar:', err);
+      // Liberar el slot si algo falló
+      try { await unlockSlot(date, time); } catch { /* ignorar */ }
       play('error');
-      setError('Ocurrió un error al confirmar la reserva. Intentá de nuevo.');
+      // Mensaje legible según el tipo de error
+      const msg = err?.message?.includes('reserva confirmada')
+        ? 'Ese horario acaba de ser reservado. Por favor elegí otro.'
+        : 'Ocurrió un error al confirmar. Intentá de nuevo.';
+      setError(msg);
       setLoading(false);
     }
   };

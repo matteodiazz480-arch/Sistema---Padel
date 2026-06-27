@@ -119,13 +119,18 @@ export async function getLockedSlots() {
 }
 
 export async function lockSlot(date, time) {
-  const key = `${date}|${time}`;
   if (IS_SUPABASE) {
-    await supabase.from('locked_slots').upsert({ date, time }).onConflict('date,time');
+    // El trigger trg_booking_conflict ya previene duplicados en DB.
+    // El lock es solo orientativo para la UI; si falla no bloqueamos el flujo.
+    const { error } = await supabase
+      .from('locked_slots')
+      .insert({ date, time });
+    // 23505 = unique_violation → slot ya bloqueado, ignorar
+    if (error && error.code !== '23505') console.warn('[lockSlot]', error.message);
     return;
   }
-  const all = { ...loadJSON(KEYS.locked, {}), [key]: true };
-  saveJSON(KEYS.locked, all);
+  const key = `${date}|${time}`;
+  saveJSON(KEYS.locked, { ...loadJSON(KEYS.locked, {}), [key]: true });
 }
 
 export async function unlockSlot(date, time) {
