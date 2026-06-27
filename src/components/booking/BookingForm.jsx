@@ -41,10 +41,7 @@ export default function BookingForm({ date, time, onConfirmed, onCancel }) {
     if (err) { setError(err); play('error'); return; }
 
     setLoading(true);
-    lockSlot(date, time);
-
-    // Simulate async
-    await new Promise(r => setTimeout(r, 900));
+    await lockSlot(date, time);
 
     try {
       const raw = {
@@ -58,13 +55,15 @@ export default function BookingForm({ date, time, onConfirmed, onCancel }) {
         balance,
         status: 'confirmed',
       };
-      const booking = createBooking(sanitizeBooking(raw));
+      // createBooking es async — SIEMPRE debe awaitearse
+      const booking = await createBooking(sanitizeBooking(raw));
       play('confirm');
       onConfirmed(booking);
-    } catch {
-      unlockSlot(date, time);
+    } catch (err) {
+      console.error('Error al crear reserva:', err);
+      await unlockSlot(date, time);
       play('error');
-      setError('Ocurrió un error. Intentá de nuevo.');
+      setError('Ocurrió un error al confirmar la reserva. Intentá de nuevo.');
       setLoading(false);
     }
   };
