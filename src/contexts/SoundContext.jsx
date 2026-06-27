@@ -1,10 +1,10 @@
-import { createContext, useContext, useState, useRef, useCallback } from 'react';
+import { createContext, useContext, useState, useRef, useCallback, useEffect } from 'react';
 
 const SoundContext = createContext(null);
 
 function createTone(ctx, type, frequency, duration, volume = 0.5) {
   try {
-    const osc = ctx.createOscillator();
+    const osc  = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -43,34 +43,69 @@ const SOUNDS = {
   },
 };
 
+// ──────────────────────────────────────────────────────────────────────────────
+// iOS Safari requiere que AudioContext.resume() se llame SÍNCRONAMENTE dentro
+// de un handler de gesto del usuario. La solución estándar es pre-desbloquear
+// el contexto en el primer touch/click, antes de cualquier llamada a play().
+// ──────────────────────────────────────────────────────────────────────────────
+
 export function SoundProvider({ children }) {
   const [enabled, setEnabled] = useState(() => {
     try { return JSON.parse(localStorage.getItem('padel_sound') ?? 'true'); }
     catch { return true; }
   });
-  const volume = 0.5;
-  const audioCtxRef = useRef(null);
+  const volume       = 0.5;
+  const audioCtxRef  = useRef(null);
+  const unlockedRef  = useRef(false);
 
-  // Ensures AudioContext exists and is running — awaits resume if suspended
-  const getResumedCtx = useCallback(async () => {
+  // Crea el AudioContext la primera vez que se necesita
+  const getCtx = useCallback(() => {
     if (!audioCtxRef.current) {
       audioCtxRef.current = new (window.AudioContext || window.webkitAudioContext)();
     }
-    const ctx = audioCtxRef.current;
-    if (ctx.state === 'suspended') {
-      await ctx.resume();
-    }
-    return ctx;
+    return audioCtxRef.current;
   }, []);
 
-  // play() is async but callers don't need to await it
+  // Pre-desbloqueo síncrono en el primer gesto del usuario (crítico para iOS)
+  useEffect(() => {
+    const unlock = () => {
+      if (unlockedRef.current) return;
+      try {
+        const ctx = getCtx();
+        if (ctx.state === 'suspended') {
+          // resume() síncrono dentro del handler — iOS lo acepta
+          ctx.resume().catch(() => {});
+        }
+        unlockedRef.current = true;
+      } catch { /* AudioContext no soportado */ }
+    };
+
+    // touch* para móvil, click para desktop
+    document.addEventListener('touchstart', unlock, { passive: true, once: true });
+    document.addEventListener('touchend',   unlock, { passive: true, once: true });
+    document.addEventListener('click',      unlock, { passive: true, once: true });
+
+    return () => {
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('touchend',   unlock);
+      document.removeEventListener('click',      unlock);
+    };
+  }, [getCtx]);
+
   const play = useCallback(async (soundName) => {
     if (!enabled) return;
     try {
-      const ctx = await getResumedCtx();
-      SOUNDS[soundName]?.(ctx, volume);
-    } catch { /* AudioContext not supported or blocked */ }
-  }, [enabled, volume, getResumedCtx]);
+      const ctx = getCtx();
+      // Si todavía no se desbloqueó (no hubo gesto aún), intentamos resume async
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
+      }
+      // Solo reproducir si el contexto está corriendo
+      if (ctx.state === 'running') {
+        SOUNDS[soundName]?.(ctx, volume);
+      }
+    } catch { /* fail silently */ }
+  }, [enabled, volume, getCtx]);
 
   const toggleSound = () => {
     setEnabled(prev => {
