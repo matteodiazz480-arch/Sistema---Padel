@@ -177,25 +177,35 @@ export default function IngresosPage() {
   const totalBookings  = filtered.filter(e => e.type === 'booking').reduce((a, e) => a + e.amount, 0);
   const totalManual    = filtered.filter(e => e.type === 'manual').reduce((a, e) => a + e.amount, 0);
 
-  const handleSave = (form) => {
-    if (editItem) {
-      updateIngreso(editItem.id, form);
-      play('confirm');
-      addToast({ message: 'Ingreso actualizado', type: 'success' });
-    } else {
-      addIngreso(form);
-      play('success');
-      addToast({ message: 'Ingreso registrado', type: 'success' });
+  const handleSave = async (form) => {
+    try {
+      if (editItem) {
+        await updateIngreso(editItem.id, form);
+        play('confirm');
+        addToast({ message: 'Ingreso actualizado', type: 'success' });
+      } else {
+        await addIngreso(form);
+        play('success');
+        addToast({ message: 'Ingreso registrado', type: 'success' });
+      }
+      setShowModal(false);
+      setEditItem(null);
+    } catch (err) {
+      console.error('[Ingresos] Error al guardar:', err);
+      addToast({ message: 'Error al guardar. Intentá de nuevo.', type: 'error' });
     }
-    setShowModal(false);
-    setEditItem(null);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (!confirm('¿Eliminar este ingreso?')) return;
-    deleteIngreso(id);
-    play('error');
-    addToast({ message: 'Ingreso eliminado', type: 'info' });
+    try {
+      await deleteIngreso(id);
+      play('error');
+      addToast({ message: 'Ingreso eliminado', type: 'info' });
+    } catch (err) {
+      console.error('[Ingresos] Error al eliminar:', err);
+      addToast({ message: 'Error al eliminar. Intentá de nuevo.', type: 'error' });
+    }
   };
 
   const dateLabel = (dateStr) => {

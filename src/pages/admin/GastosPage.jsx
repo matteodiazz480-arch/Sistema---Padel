@@ -166,25 +166,35 @@ export default function GastosPage() {
   const totalFiltered = filtered.reduce((a, g) => a + (g.amount || 0), 0);
   const totalAll      = gastos.reduce((a, g) => a + (g.amount || 0), 0);
 
-  const handleSave = (form) => {
-    if (editItem) {
-      updateGasto(editItem.id, form);
-      play('confirm');
-      addToast({ message: 'Gasto actualizado', type: 'success' });
-    } else {
-      addGasto(form);
-      play('success');
-      addToast({ message: 'Gasto registrado', type: 'info' });
+  const handleSave = async (form) => {
+    try {
+      if (editItem) {
+        await updateGasto(editItem.id, form);
+        play('confirm');
+        addToast({ message: 'Gasto actualizado', type: 'success' });
+      } else {
+        await addGasto(form);
+        play('success');
+        addToast({ message: 'Gasto registrado', type: 'info' });
+      }
+      setShowModal(false);
+      setEditItem(null);
+    } catch (err) {
+      console.error('[Gastos] Error al guardar:', err);
+      addToast({ message: 'Error al guardar. Intentá de nuevo.', type: 'error' });
     }
-    setShowModal(false);
-    setEditItem(null);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (!confirm('¿Eliminar este gasto?')) return;
-    deleteGasto(id);
-    play('error');
-    addToast({ message: 'Gasto eliminado', type: 'info' });
+    try {
+      await deleteGasto(id);
+      play('error');
+      addToast({ message: 'Gasto eliminado', type: 'info' });
+    } catch (err) {
+      console.error('[Gastos] Error al eliminar:', err);
+      addToast({ message: 'Error al eliminar. Intentá de nuevo.', type: 'error' });
+    }
   };
 
   const catLabel = (val) => GASTO_CATEGORIES.find(c => c.value === val)?.label || val;

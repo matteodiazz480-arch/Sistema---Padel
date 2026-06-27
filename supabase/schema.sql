@@ -204,21 +204,21 @@ create policy "bookings_client_insert" on public.bookings
 create policy "bookings_admin_update" on public.bookings
   for update using (true);  -- Restringir con auth.role() en producción
 
+-- FOR ALL sin WITH CHECK no cubre INSERT en Supabase — agregar siempre ambas
 create policy "gastos_all" on public.gastos
-  for all using (true);
+  for all using (true) with check (true);
 
 create policy "manual_ingresos_all" on public.manual_ingresos
-  for all using (true);
+  for all using (true) with check (true);
 
--- FOR ALL con USING sola no cubre INSERT; agregar WITH CHECK explícito
 create policy "locked_slots_all" on public.locked_slots
   for all using (true) with check (true);
 
 create policy "custom_slots_all" on public.custom_slots
-  for all using (true);
+  for all using (true) with check (true);
 
 create policy "settings_admin_all" on public.settings
-  for all using (true);
+  for all using (true) with check (true);
 
 -- =============================================================================
 -- DATOS INICIALES
@@ -267,3 +267,13 @@ from public.bookings
 where status = 'confirmed'
 group by 1
 order by 1 desc;
+
+-- =============================================================================
+-- REALTIME — Habilitar para las tablas que usan suscripciones en tiempo real
+-- =============================================================================
+-- Ejecutar si las tablas no están aún en la publicación supabase_realtime
+alter publication supabase_realtime add table public.bookings;
+alter publication supabase_realtime add table public.locked_slots;
+alter publication supabase_realtime add table public.settings;
+alter publication supabase_realtime add table public.manual_ingresos;
+alter publication supabase_realtime add table public.gastos;

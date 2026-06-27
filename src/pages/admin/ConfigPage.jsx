@@ -49,10 +49,15 @@ export default function ConfigPage() {
 
   const removeHoliday = (h) => set('holidays', form.holidays.filter(x => x !== h));
 
-  const handleSave = () => {
-    updateSettings(form);
-    play('success');
-    addToast({ message: 'Configuración guardada correctamente', type: 'success' });
+  const handleSave = async () => {
+    try {
+      await updateSettings(form);
+      play('success');
+      addToast({ message: 'Configuración guardada correctamente', type: 'success' });
+    } catch (err) {
+      console.error('[Config] Error al guardar:', err);
+      addToast({ message: 'Error al guardar la configuración.', type: 'error' });
+    }
   };
 
   const handleDiscard = () => {
